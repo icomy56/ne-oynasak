@@ -129,8 +129,11 @@ async function fetchTimes(ids, token) {
   try {
     for (let i = 0; i < ids.length; i += 500) {
       const chunk = ids.slice(i, i + 500);
-      const rows = await igdb("game_time_to_beats", `fields game_id,normally; where game_id = (${chunk.join(",")}); limit 500;`, token);
-      for (const r of rows) if (r.normally > 0) hours.set(r.game_id, Math.max(1, Math.round(r.normally / 3600)));
+      const rows = await igdb("game_time_to_beats", `fields game_id,hastily,normally; where game_id = (${chunk.join(",")}); limit 500;`, token);
+      for (const r of rows) {
+        const sec = r.hastily > 0 ? r.hastily : r.normally; // önce ana hikâye süresi
+        if (sec > 0) hours.set(r.game_id, Math.max(1, Math.round(sec / 3600)));
+      }
     }
     console.log(`Süre bilgisi: ${hours.size} oyun`);
   } catch (e) {
@@ -152,7 +155,7 @@ function mapGame(g, hours) {
   if (local < 2 && mm.some((m) => m.offlinecoop || m.splitscreen)) local = 2;
   if (online < 2 && mm.some((m) => m.onlinecoop)) online = 2;
   const coop = mm.some((m) => m.offlinecoop || m.onlinecoop || m.campaigncoop);
-  const multi = local >= 2 || online >= 2;
+  const multi = mm.length > 0 && (local >= 2 || online >= 2);
 
   const basic = {
     igdb_id: g.id,
@@ -165,11 +168,12 @@ function mapGame(g, hours) {
     popularity: g.total_rating_count || 0,
     updated_at: new Date().toISOString(),
   };
+  const known = mm.length > 0; // IGDB'de çok oyunculu bilgisi yoksa "bilinmiyor" (boş) bırak
   const auto = {
     genres,
     pegi,
-    local_players: local,
-    online_players: online,
+    local_players: known ? local : null,
+    online_players: known ? online : null,
     split_screen: mm.some((m) => m.splitscreen),
     kid_friendly: pegi !== null && pegi <= 7 && local >= 2,
     couple: coop && multi,
@@ -208,10 +212,10 @@ async function main() {
   }
   if (byName.size) console.log("IGDB'de eşleşmeyen elle girilmiş oyunlar:", [...byName.keys()].join(", "));
 
-  // 2) Kontrol edilmiş oyunların etiketlerine dokunma
+  // 2) Elle ya da AI ile etiketlenmiş oyunların etiketlerine dokunma
   const checked = new Set();
   for (let from = 0; ; from += 1000) {
-    const rows = await sb(`games?select=igdb_id&checked=is.true&igdb_id=not.is.null`, { headers: { Range: `${from}-${from + 999}` } });
+    const rows = await sb(`games?select=igdb_id&or=(checked.is.true,tag_source.not.is.null)&igdb_id=not.is.null`, { headers: { Range: `${from}-${from + 999}` } });
     rows.forEach((r) => checked.add(r.igdb_id));
     if (rows.length < 1000) break;
   }
