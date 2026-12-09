@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne Oynasak? PlayStation Oyun Bulucu</title>
+<meta name="claude:search" content="PlayStation oyunlarını kimle oynanacağına, bölünmüş ekrana, zorluğa, online ya da offline olmasına, yaşa ve süreye göre filtreleyen bir oyun arama sitesinin çalışan ön izlemesi. Üstte büyük 'Kimle oynayacaksın?' seçicisi, altında filtreler ve etiketli oyun kartları var. Oyun keşif, co-op oyun bulucu, oyun veritabanı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: aile ve arkadaş oyun gecesi, neşeli ama düzenli
+   IDEA bir PlayStation mağaza rafı + kumanda tuşları (üçgen, daire, çarpı, kare) etiket rengi olarak
+   PICTURE üstteki mavi bantta büyük "Kimle oynayacaksın?" seçicisi; seçim anında rafı süzer
+   COLOUR beyaz zemin, PlayStation mavisi bant, tuş renkleri: yeşil, kırmızı, mavi, pembe
+   TYPE Rubik 800 başlık + Inter metin
+   LAYOUT laptop: bant + solda filtre sütunu, sağda kart ızgarası; telefon: bant, filtre (açılır), kartlar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#10131c,#eef1f8);--mute:light-dark(#5a6275,#a3abc0);--line:light-dark(#e3e7ef,#222a40);--card:light-dark(#ffffff,#121933);--soft:light-dark(#f1f4fa,#161e38);--ps:#0050d8;--ps2:#003791;--tri:#00a39b;--cir:#e5374a;--crs:#4b86f0;--sqr:#d35ba3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(160deg,var(--ps) 0%,var(--ps2) 100%);color:#fff;padding:22px max(5vw,16px) 34px;position:relative;overflow:hidden}
+.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto 26px}
+.logo{font:800 22px/1 Rubik,sans-serif;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.nav .sp{flex:1}
+.srch{display:flex;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:0 14px;min-height:44px;width:min(360px,100%)}
+.srch input{background:none;border:0;outline:0;color:#fff;font-size:16px;width:100%;padding:10px 6px}
+.srch input::placeholder{color:rgba(255,255,255,.75)}
+.hero{max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:18ch}
+.hero p{margin:10px 0 22px;color:rgba(255,255,255,.85);max-width:60ch}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.who button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:14px;cursor:pointer;min-height:96px;transition:transform .15s,background .15s}
+.who button:hover{background:rgba(255,255,255,.16)}
+.who button[aria-pressed=true]{background:#fff;color:var(--ps2);border-color:#fff;transform:translateY(-3px)}
+.who b{font:700 17px/1.15 Rubik,sans-serif}
+.who small{font-size:13px;opacity:.85}
+.who svg{width:26px;height:26px}
+.deco{position:absolute;right:-40px;top:-30px;width:300px;opacity:.12;pointer-events:none}
+@media(max-width:600px){.deco{display:none}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.who button{min-height:84px}}
+</style>
+<header class="top">
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 20 100 90H20Z" fill="none" stroke="#fff" stroke-width="10"/><circle cx="150" cy="55" r="35" fill="none" stroke="#fff" stroke-width="10"/><path d="M25 120l60 60M85 120l-60 60" stroke="#fff" stroke-width="10"/><rect x="115" y="120" width="65" height="65" fill="none" stroke="#fff" stroke-width="10"/></svg>
+  <nav class="nav">
+    <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M15 6 22 18H8Z" fill="var(--tri)"/><circle cx="15" cy="21" r="4" fill="var(--cir)"/></svg>Ne Oynasak?</div>
+    <span class="sp"></span>
+    <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Oyun ara… (ör. LEGO)" aria-label="Oyun ara"></label>
+  </nav>
+  <div class="hero">
+    <h1>Bu akşam kimle oynayacaksın?</h1>
+    <p>Seçimini yap, PlayStation oyunlarını sana göre süzelim. Bölünmüş ekran, zorluk, online ya da offline, yaş ve süre filtreleri aşağıda.</p>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+.side{align-self:start;position:sticky;top:16px;background:var(--soft);border-radius:16px;padding:18px}
+.side h2{font-size:20px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.side h2 button{font:500 14px Inter,sans-serif;background:none;border:0;color:var(--ps);cursor:pointer;min-height:44px;padding:0 4px}
+:root[data-theme=dark] .side h2 button{color:var(--crs)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .side h2 button{color:var(--crs)}}
+.grp{border-top:1px solid var(--line);padding:12px 0}
+.grp>span{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:flex;align-items:center;gap:10px;min-height:38px;font-size:15px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--ps)}
+.side select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px}
+.fold{display:none}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}.fold{display:flex;width:100%;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;padding:0 14px;font-weight:600;cursor:pointer}.side.shut .body{display:none}.side.shut h2{display:none}}
+</style>
+<div class="main">
+<aside class="side shut" id="side">
+  <button class="fold" id="fold" aria-expanded="false">Filtreler <span id="fcount"></span></button>
+  <h2>Filtreler <button id="reset">Temizle</button></h2>
+  <div class="body">
+    <div class="grp"><span>Platform</span><div class="chips" data-k="plat"><button class="chip" data-v="PS5">PS5</button><button class="chip" data-v="PS4">PS4</button></div></div>
+    <div class="grp"><span>Zorluk</span><div class="chips" data-k="diff"><button class="chip" data-v="1">Kolay</button><button class="chip" data-v="2">Orta</button><button class="chip" data-v="3">Zor</button></div></div>
+    <div class="grp"><span>Süre</span><div class="chips" data-k="len"><button class="chip" data-v="k">10 saatten kısa</button><button class="chip" data-v="o">10–30 saat</button><button class="chip" data-v="u">30+ saat</button><button class="chip" data-v="s">Bitmeyen</button></div></div>
+    <div class="grp"><span>Oynanış</span>
+      <label class="tg"><input type="checkbox" id="f_split">Aynı ekranda (bölünmüş ekran)</label>
+      <label class="tg"><input type="checkbox" id="f_off">İnternetsiz oynanabilir</label>
+      <label class="tg"><input type="checkbox" id="f_coop">Rakip değil, birlikte (co-op)</label>
+      <label class="tg"><input type="checkbox" id="f_cross">Cross-play var</label>
+      <label class="tg"><input type="checkbox" id="f_fp">Tek oyunla iki kişi (Friend Pass)</label>
+      <label class="tg"><input type="checkbox" id="f_free">Ücretsiz</label>
+      <label class="tg"><input type="checkbox" id="f_tr">Türkçe altyazı veya dublaj</label>
+    </div>
+    <div class="grp"><span>En fazla yaş sınırı (PEGI)</span>
+      <select id="f_pegi"><option value="18">Hepsi</option><option value="3">3+</option><option value="7">7+</option><option value="12">12+</option><option value="16">16+</option></select>
+    </div>
+    <div class="grp"><span>Tür</span><select id="f_genre"></select></div>
+  </div>
+</aside>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:24px;flex:1}
+.bar select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin:-8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cov{height:150px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff;font:800 30px/1 Rubik,sans-serif}
+.cov svg{position:absolute;right:10px;top:10px;width:58px;height:58px;opacity:.35}
+.cov .pl{position:absolute;left:10px;top:10px;display:flex;gap:4px}
+.cov .pl i{font:600 12px Inter,sans-serif;font-style:normal;background:rgba(0,0,0,.35);border-radius:6px;padding:2px 6px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:18px}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.meta span{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--soft)}
+.t-k{background:color-mix(in srgb,var(--tri) 18%,transparent);color:light-dark(#00756f,#5fe0d8)}
+.t-c{background:color-mix(in srgb,var(--sqr) 18%,transparent);color:light-dark(#a3317a,#f39ad0)}
+.t-s{background:color-mix(in srgb,var(--crs) 18%,transparent);color:light-dark(#1f5ad1,#9dbdff)}
+.t-r{background:color-mix(in srgb,var(--cir) 16%,transparent);color:light-dark(#b81f33,#ff9aa6)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--cir)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute);background:var(--soft);border-radius:16px}
+.empty button{margin-top:10px;border:0;background:var(--ps);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cov.hasimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
+.cov .pl{z-index:1}
+.ok{color:var(--tri);font-size:15px}
+.more{text-align:center;margin-top:24px}
+.more button{border:0;background:var(--ps);color:#fff;border-radius:999px;min-height:48px;padding:0 26px;font-weight:600;cursor:pointer}
+.more button:disabled{opacity:.6}
+.skel{height:300px;border-radius:16px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear}
+@keyframes sk{to{background-position:-200% 0}}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:13px;text-align:center}
+footer a{color:inherit}
+</style>
+<section>
+  <div class="bar"><h2 id="count">Oyunlar</h2>
+    <select id="sort" aria-label="Sırala"><option value="pop">En popüler</option><option value="az">A–Z</option><option value="easy">Kolaydan zora</option><option value="short">Kısadan uzuna</option><option value="pl">En çok oyuncu (aynı ekran)</option><option value="new">En yeni</option></select>
+  </div>
+  <p class="note">Oyun bilgileri IGDB'den gelir. Etiketler otomatik çıkarıldığı için bazıları eksik ya da hatalı olabilir; kontrol edilmiş oyunlarda ✓ işareti var.</p>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button id="more" hidden>Daha fazla göster</button></div>
+</section>
+</div>
+
+<footer>Oyun verileri ve kapak görselleri <a href="https://www.igdb.com" rel="noopener">IGDB.com</a> kaynaklıdır. Bu site Sony Interactive Entertainment ile bağlantılı değildir.</footer>
+<script>
+{
+const SB="https://khftuqtgnhoeicyfadab.supabase.co";
+const KEY="sb_publishable_aPyCbyzw-S61VPHmmcMAJw_HlijcuoT";
+const PAGE=48;
+const GENRES=["Aksiyon","Aksiyon-Macera","Arcade","Bağımsız","Bilgi yarışması","Bulmaca","Dövüş","Görsel roman","Kart ve kutu oyunu","Macera","MOBA","Müzik","Nişancı","Parti","Platform","RPG","Simülasyon","Spor","Strateji","Yaratıcılık","Yarış"];
+const SEL="id,name,cover_url,platforms,genres,pegi,local_players,online_players,split_screen,friend_pass,solo,difficulty,online_required,hours,kid_friendly,couple,crossplay,free,competitive,turkish,release_year,checked";
+
+const WHO=[
+["all","Hepsi","Tüm oyunlar",'<rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="3"/>'],
+["solo","Tek başıma","Tek oyunculu",'<circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3"/>'],
+["kid","Çocuğumla","Aynı ekranda, çocuğa uygun",'<path d="M13 3 24 22H2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'],
+["cpl","Eşimle / sevgilimle","İki kişilik, birlikte",'<path d="M13 22S3 15.5 3 9a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6.5-10 13-10 13Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'],
+["party","Arkadaşlarla, aynı ekran","3 kişi ve üstü",'<path d="M5 5l16 16M21 5 5 21" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>'],
+["online","Online arkadaşlarla","İnternet üzerinden",'<circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 13h18M13 4c-4 5-4 13 0 18M13 4c4 5 4 13 0 18" fill="none" stroke="currentColor" stroke-width="2"/>']
+];
+const COL=[["#0050d8","#4b86f0"],["#00857e","#2fc2b9"],["#c22a3d","#f06a78"],["#a83c82","#e07bbf"],["#2b2f8f","#5b63d6"],["#b85a00","#f29b38"]];
+const SH=['<path d="M29 6 54 50H4Z" fill="none" stroke="#fff" stroke-width="6"/>','<circle cx="29" cy="29" r="22" fill="none" stroke="#fff" stroke-width="6"/>','<path d="M8 8l42 42M50 8 8 50" stroke="#fff" stroke-width="6"/>','<rect x="7" y="7" width="44" height="44" fill="none" stroke="#fff" stroke-width="6"/>'];
+const TOG=["f_split","f_off","f_coop","f_cross","f_fp","f_free","f_tr"];
+
+const S={who:"all",plat:new Set(),diff:new Set(),len:new Set(),offset:0,total:0,req:0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("who").innerHTML=WHO.map(w=>`<button data-w="${w[0]}" aria-pressed="${w[0]==="all"}"><svg viewBox="0 0 26 26" aria-hidden="true">${w[3]}</svg><b>${w[1]}</b><small>${w[2]}</small></button>`).join("");
+$("f_genre").innerHTML='<option value="">Hepsi</option>'+GENRES.map(g=>`<option>${esc(g)}</option>`).join("");
+
+function query(){
+  const p=new URLSearchParams();p.set("select",SEL);
+  const and=[];
+  const w=S.who;
+  if(w==="solo")p.append("solo","eq.true");
+  if(w==="kid"){p.append("kid_friendly","eq.true");p.append("local_players","gte.2")}
+  if(w==="cpl"){p.append("couple","eq.true");p.append("competitive","eq.false")}
+  if(w==="party")p.append("local_players","gte.3");
+  if(w==="online")p.append("online_players","gte.2");
+  const q=$("q").value.trim().replace(/[*,()"\\]/g," ").trim();
+  if(q)p.append("name",`ilike.*${q}*`);
+  if(S.plat.size)p.append("platforms",`ov.{${[...S.plat].join(",")}}`);
+  if(S.diff.size)p.append("difficulty",`in.(${[...S.diff].join(",")})`);
+  if(S.len.size){const m={k:"and(hours.gt.0,hours.lt.10)",o:"and(hours.gte.10,hours.lte.30)",u:"hours.gt.30",s:"hours.eq.0"};and.push(`or(${[...S.len].map(k=>m[k]).join(",")})`)}
+  if($("f_split").checked)p.append("split_screen","eq.true");
+  if($("f_off").checked)p.append("online_required","eq.false");
+  if($("f_coop").checked){p.append("competitive","eq.false");and.push("or(local_players.gte.2,online_players.gte.2)")}
+  if($("f_cross").checked)p.append("crossplay","eq.true");
+  if($("f_fp").checked)p.append("friend_pass","eq.true");
+  if($("f_free").checked)p.append("free","eq.true");
+  if($("f_tr").checked)p.append("turkish","in.(altyazi,dublaj)");
+  const pegi=+$("f_pegi").value;if(pegi<18)p.append("pegi",`lte.${pegi}`);
+  const g=$("f_genre").value;if(g)p.append("genres",`cs.{"${g}"}`);
+  if(and.length)p.append("and",`(${and.join(",")})`);
+  const so={pop:"popularity.desc.nullslast,name.asc",az:"name.asc",easy:"difficulty.asc.nullslast,popularity.desc.nullslast",short:"hours.asc.nullslast,popularity.desc.nullslast",pl:"local_players.desc,popularity.desc.nullslast",new:"release_year.desc.nullslast,popularity.desc.nullslast"}[$("sort").value];
+  p.set("order",so);
+  return p;
+}
+
+function lenTxt(h){return h===0?"Bitmeyen":h?`~${h} saat`:"Süre ?"}
+function dots(d){if(!d)return"?";return `<span class="dots" aria-label="Zorluk ${d}/3">${[1,2,3].map(i=>`<b class="${i<=d?"on":""}"></b>`).join("")}</span>`}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+
+function card(g){
+  const h=hash(g.name),c=COL[h%COL.length];
+  const ini=g.name.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("");
+  const pl=g.platforms||[],ge=g.genres||[],lp=g.local_players||1,op=g.online_players||0;
+  const t=[];
+  if(g.kid_friendly&&lp>=2)t.push(["t-k","Çocukla oynanır"]);
+  if(g.couple&&!g.competitive)t.push(["t-c","Çiftlere uygun"]);
+  if(g.split_screen)t.push(["t-s","Bölünmüş ekran"]);else if(lp>=2)t.push(["t-s","Aynı ekran"]);
+  if(g.friend_pass)t.push(["","Friend Pass"]);
+  if(g.competitive)t.push(["","Rekabetçi"]);
+  if(g.online_required)t.push(["t-r","Sürekli internet ister"]);
+  if(g.crossplay)t.push(["","Cross-play"]);
+  if(g.free)t.push(["","Ücretsiz"]);
+  if(g.turkish==="dublaj")t.push(["","Türkçe dublaj"]);else if(g.turkish==="altyazi")t.push(["","Türkçe altyazı"]);
+  const img=/^https:\/\/images\.igdb\.com\//.test(g.cover_url||"")?`<img src="${esc(g.cover_url)}" alt="" loading="lazy">`:"";
+  return `<article class="card"><div class="cov${img?" hasimg":""}" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${img||`<svg viewBox="0 0 58 58" aria-hidden="true">${SH[h%4]}</svg>${esc(ini)}`}<div class="pl">${pl.map(p=>`<i>${esc(p)}</i>`).join("")}</div></div>
+  <div class="cb"><h3>${esc(g.name)}${g.checked?' <span class="ok" title="Etiketler kontrol edildi">✓</span>':""}</h3>
+  <div class="meta">${ge[0]?`<span>${esc(ge.slice(0,2).join(", "))}</span>`:""}${g.pegi?`<span>PEGI ${esc(g.pegi)}</span>`:""}${g.release_year?`<span>${esc(g.release_year)}</span>`:""}</div>
+  <div class="meta"><span>Zorluk ${dots(g.difficulty)}</span><span>${lenTxt(g.hours)}</span></div>
+  <div class="meta"><span>Aynı ekran: ${lp>1?esc(lp)+" kişi":"yok"}</span><span>Online: ${op>1?esc(op)+" kişi":"yok"}</span></div>
+  <div class="tags">${t.map(x=>`<span class="tag ${x[0]}">${x[1]}</span>`).join("")}</div></div></article>`;
+}
+
+async function load(append){
+  const id=++S.req;
+  if(!append){S.offset=0;$("grid").innerHTML=Array(6).fill('<div class="skel"></div>').join("");$("count").textContent="Yükleniyor…"}
+  $("more").disabled=true;
+  updateCount();
+  try{
+    const r=await fetch(`${SB}/rest/v1/games?${query()}`,{headers:{apikey:KEY,Prefer:"count=exact",Range:`${S.offset}-${S.offset+PAGE-1}`}});
+    if(id!==S.req)return;
+    if(!r.ok&&r.status!==416)throw new Error(r.status);
+    const rows=r.status===416?[]:await r.json();
+    const cr=r.headers.get("content-range")||"";S.total=+(cr.split("/")[1]||rows.length)||0;
+    const html=rows.map(card).join("");
+    if(append)$("grid").insertAdjacentHTML("beforeend",html);
+    else $("grid").innerHTML=html||`<div class="empty"><b>Bu filtrelere uyan oyun yok.</b><br>Birkaç filtreyi kaldırmayı dene.<br><button id="reset2">Filtreleri temizle</button></div>`;
+    S.offset+=rows.length;
+    $("count").textContent=`${S.total.toLocaleString("tr-TR")} oyun bulundu`;
+    $("more").hidden=S.offset>=S.total;$("more").disabled=false;
+    const r2=$("reset2");if(r2)r2.onclick=reset;
+  }catch(e){
+    if(id!==S.req)return;
+    $("grid").innerHTML=`<div class="empty"><b>Oyunlar yüklenemedi.</b><br>İnternet bağlantını kontrol edip sayfayı yenile.<br><button id="retry">Tekrar dene</button></div>`;
+    $("count").textContent="Bağlantı sorunu";$("retry").onclick=()=>load(false);$("more").hidden=true;
+  }
+}
+function updateCount(){
+  const n=S.plat.size+S.diff.size+S.len.size+TOG.filter(i=>$(i).checked).length+(+$("f_pegi").value<18)+(!!$("f_genre").value);
+  $("fcount").textContent=n?`(${n} seçili)`:"";
+}
+function reset(){S.plat.clear();S.diff.clear();S.len.clear();document.querySelectorAll(".chips .chip").forEach(b=>b.setAttribute("aria-pressed","false"));TOG.forEach(i=>$(i).checked=false);$("f_pegi").value="18";$("f_genre").value="";$("q").value="";load(false)}
+
+let deb;
+$("who").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.who=b.dataset.w;document.querySelectorAll("#who button").forEach(x=>x.setAttribute("aria-pressed",x===b));load(false)});
+document.querySelectorAll(".chips").forEach(box=>{box.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));box.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const set=S[box.dataset.k],v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));load(false)})});
+[...TOG,"f_pegi","f_genre","sort"].forEach(i=>$(i).addEventListener("change",()=>load(false)));
+$("q").addEventListener("input",()=>{clearTimeout(deb);deb=setTimeout(()=>load(false),350)});
+$("reset").onclick=reset;
+$("more").onclick=()=>load(true);
+$("fold").onclick=()=>{const s=$("side");s.classList.toggle("shut");$("fold").setAttribute("aria-expanded",!s.classList.contains("shut"))};
+load(false);
+}
+</script>
+</body>
+</html>
