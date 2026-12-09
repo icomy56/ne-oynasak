@@ -1,0 +1,23 @@
+name: IGDB oyunlarini cek
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # her gece 04:17 (Türkiye saati)
+  workflow_dispatch:        # Actions sekmesinden elle de çalıştırılabilir
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: IGDB'den PS4/PS5 oyunlarını çek ve Supabase'e yaz
+        run: node scripts/igdb-import.mjs
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          SUPABASE_URL: https://khftuqtgnhoeicyfadab.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
